@@ -16,4 +16,16 @@ def get_github_repos():
         "total_repos": len(repos),
         "repositories": [repo["name"] for repo in repos]
     }
+from pydantic import BaseModel
+
+class IncidentRequest(BaseModel):
+    alert_message: str
+
+@app.post("/ai-triage")
+def ai_triage_endpoint(incident: IncidentRequest):
+    from importlib import import_module
+    import sys
+    sys.path.append("My-Python-Project")
+    triager = import_module("aiops_incident_triager")
+    return triager.analyze_incident_with_bedrock(incident.alert_message, use_live_aws=False)
 
