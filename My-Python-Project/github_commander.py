@@ -76,10 +76,27 @@ def create_and_push_repo():
     subprocess.run(["git", "-C", local_folder, "push", "-u", "origin", "main"])
     print(f"\nSuccess! {repo_name} is live on GitHub.")
 
+# FEATURE 4: Add or update topics/tags on any repository
+def update_repo_topics():
+    token = input("Paste your GitHub Personal Access Token: ").strip()
+    repo_name = input("Enter repository name (e.g., ApexGlow): ").strip()
+    raw_topics = input("Enter lowercase topics separated by commas (e.g., python,devops,aws): ").strip()
+
+    topics_list = [t.strip().lower() for t in raw_topics.split(",") if t.strip()]
+    headers = {"Authorization": f"token {token}", "Accept": "application/vnd.github+json"}
+    url = f"https://{HOST}/repos/{USERNAME}/{repo_name}/topics"
+
+    response = requests.put(url, json={"names": topics_list}, headers=headers)
+    if response.status_code == 200:
+        print(f"Success! Updated topics for {repo_name}: {response.json()['names']}")
+    else:
+        print(f"Failed ({response.status_code}): {response.json().get('message')}")
+
 print("1. Audit all repositories")
 print("2. Clone / Sync all repositories locally")
 print("3. Create & push a brand-new repository")
-choice = input("\nEnter 1, 2, or 3: ").strip()
+print("4. Update topics/tags on a repository")
+choice = input("\nEnter 1, 2, 3, or 4: ").strip()
 
 if choice == "1":
     audit_repos()
@@ -87,6 +104,7 @@ elif choice == "2":
     sync_all_repos()
 elif choice == "3":
     create_and_push_repo()
+elif choice == "4":
+    update_repo_topics()
 else:
     print("Invalid choice.")
-
