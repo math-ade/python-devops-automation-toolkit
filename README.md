@@ -1,5 +1,5 @@
 # Python DevOps & Cloud Automation Toolkit
-![Python DevOps Toolkit CI](https://github.com)
+![Python DevOps Toolkit CI](https://github.com/math-ade/python-devops-automation-toolkit/actions/workflows/ci.yml/badge.svg)
 
 A modular suite of Python CLI tools, AIOps incident triagers, REST microservices, and AWS security auditors built to eliminate repetitive manual administration across GitHub repositories, cloud infrastructure, and operational reporting.
 
@@ -105,7 +105,7 @@ Enter 1, 2, 3, or 4: 1
 
 ### 3. AWS EC2 Infrastructure Auditor (`boto3` + `moto`)
 ```text
-\$ python My-Python-Project/main.py
+$ python My-Python-Project/main.py
 Exported 17 repositories to github_portfolio.xlsx!
 Instance: i-0332451d9f3f27367 | Type: t3.micro | State: running
 Instance: i-bbbde083a0dd7e530 | Type: t3.micro | State: stopped
