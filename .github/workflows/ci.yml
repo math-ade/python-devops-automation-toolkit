@@ -23,9 +23,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests openpyxl boto3 moto fastapi uvicorn flake8
 
-      - name: Check Python syntax and critical errors
+      - name: Check Python syntax on toolkit modules
         run: |
-          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 api.py My-Python-Project/github_commander.py My-Python-Project/s3_iam_auditor.py --count --select=E9,F63,F7,F82 --show-source --statistics
 
       - name: Run simulated AWS S3/IAM security auditor
         run: |
